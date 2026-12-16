@@ -151,8 +151,19 @@ body {
   flex-wrap: wrap;
 }
 .topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-.install-app-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
-.install-app-button span { font-size: 17px; line-height: 1; }
+.install-app-icon-button {
+  display: inline-grid;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--navy);
+  font-size: 22px;
+  line-height: 1;
+}
+.install-app-icon-button span { display: block; transform: translateY(-1px); }
 .install-app-status { color: var(--muted); font-size: 12px; }
 .install-app-backdrop {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
@@ -1148,4 +1159,204 @@ body {
   .client-register-content { gap: 12px; padding-top: 12px; }
   .register-section { gap: 10px; }
   .register-section + .register-section { padding-top: 12px; }
+}
+
+/* ---------- interaction and visual polish */
+body {
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(20, 184, 166, .07), transparent 34rem),
+    var(--bg);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #0b1f3a 0%, #102b4b 100%);
+  box-shadow: 8px 0 28px rgba(11, 31, 58, .08);
+}
+
+.brand-logo {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .14);
+}
+
+.nav { gap: 5px; padding: 0 12px; }
+.nav-item {
+  border: 0;
+  border-radius: 11px;
+  margin: 0;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.nav-item:hover { transform: translateX(2px); }
+.nav-item.active {
+  border: 0;
+  box-shadow: inset 3px 0 var(--teal);
+  background: rgba(20, 184, 166, .13);
+}
+
+.main { min-width: 0; }
+.topbar { padding-top: 18px; }
+.dateline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid rgba(226, 232, 240, .9);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .76);
+  box-shadow: 0 3px 10px rgba(15, 39, 71, .035);
+}
+.install-app-icon-button {
+  border-color: #cceee9;
+  background: linear-gradient(180deg, #fff, #f1fffc);
+  box-shadow: 0 3px 10px rgba(13, 148, 136, .08);
+}
+.install-app-icon-button:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: var(--teal-light);
+}
+.install-app-status {
+  max-width: min(320px, 100%);
+  padding: 8px 11px;
+  border: 1px solid #cceee9;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: var(--teal-dark);
+  line-height: 1.4;
+}
+
+.dashboard-header {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(118deg, #0f2747 0%, #173a5d 72%, #0d766f 140%);
+  box-shadow: 0 14px 34px rgba(15, 39, 71, .15);
+}
+.dashboard-header::after {
+  position: absolute;
+  top: -105px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .045);
+  content: "";
+  pointer-events: none;
+}
+.dashboard-header > * { position: relative; z-index: 1; }
+.stat-card, .dashboard-panel, .calendar-panel, .team-create, .member, .panel, .table-card, .stat {
+  box-shadow: 0 5px 16px rgba(15, 39, 71, .045);
+}
+.stat-card, .member, .team-create, .dashboard-panel, .calendar-panel, .panel {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.stat-card:hover, .member:hover, .team-create:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 39, 71, .09);
+}
+.dashboard-panel:hover, .calendar-panel:hover, .panel:hover {
+  box-shadow: 0 10px 24px rgba(15, 39, 71, .08);
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 12px;
+  transition: transform .16s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(15, 39, 71, .09);
+}
+.btn:not(:disabled):active { transform: translateY(0) scale(.98); }
+.btn.primary { box-shadow: 0 5px 14px rgba(13, 148, 136, .2); }
+.btn.primary:not(:disabled):hover { box-shadow: 0 9px 20px rgba(13, 148, 136, .25); }
+.btn.small { min-height: 34px; }
+.btn.ghost { box-shadow: none; }
+.btn:focus-visible, .nav-item:focus-visible, .calendar-day:focus-visible, .calendar-appointment:focus-visible,
+a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(20, 184, 166, .42);
+  outline-offset: 2px;
+}
+
+.input, select.input, textarea, .login-card input {
+  border-radius: 12px;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.input:hover, select.input:hover, textarea:hover, .login-card input:hover { border-color: #9dcfc9; }
+.input:focus, select.input:focus, textarea:focus, .login-card input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, .13);
+}
+
+.toolbar { align-items: center; }
+.table-card {
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(15, 39, 71, .05);
+  scrollbar-color: #b8c6d6 transparent;
+}
+.table th { position: sticky; top: 0; z-index: 1; }
+.table tbody tr { transition: background-color .15s ease; }
+.table tbody tr:hover { background: #f0fdfa; }
+.appt-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.appt-card:hover { border-color: #b8e4de; box-shadow: 0 8px 20px rgba(15, 39, 71, .1); }
+.calendar-day, .calendar-appointment {
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.calendar-day:hover, .calendar-appointment:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 13px rgba(15, 39, 71, .07);
+}
+
+.modal, .install-app-backdrop { animation: overlay-in .18s ease both; }
+.modal-box, .install-app-dialog {
+  animation: dialog-in .22s cubic-bezier(.2, .75, .25, 1) both;
+}
+.modal-x, .install-app-close { transition: color .16s ease, background-color .16s ease, transform .16s ease; }
+.modal-x:hover, .install-app-close:hover { transform: rotate(4deg); color: var(--navy); }
+.toast { animation: toast-in .22s ease-out both; }
+.login-card { animation: dialog-in .32s ease-out both; }
+.page-transition { min-width: 0; animation: page-in .24s ease-out both; }
+
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 860px) {
+  .sidebar { box-shadow: 0 8px 22px rgba(11, 31, 58, .12); }
+  .nav { padding: 0; }
+  .nav-item:hover { transform: translateY(-1px); }
+  .nav-item.active { box-shadow: inset 0 -3px var(--teal); }
+  .dashboard-header { border-radius: 16px; }
+}
+
+@media (max-width: 480px) {
+  .topbar { align-items: flex-start; }
+  .dateline { max-width: 100%; padding: 7px 10px; font-size: 11px; }
+  .topbar-actions { gap: 8px; }
+  .topbar-actions > .install-app-icon-button { flex: 0 0 42px; }
+  .topbar-actions > .btn.primary { flex: 1; }
+  .dashboard-header { margin-top: 8px; }
+  .table-card { border-radius: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

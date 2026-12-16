@@ -23,6 +23,11 @@ describe("staff app (director)", () => {
     await waitFor(() => expect(container.querySelector(".alert-banner")).toBeTruthy());
     await waitFor(() => expect(container.querySelectorAll(".appt-card").length).toBeGreaterThanOrEqual(2));
     expect(nav(container, "Payments")).toBeTruthy();                        // leadership-only page visible
+    const installButton = screen.getByRole("button", { name: "Install CyberCase app" });
+    expect(installButton.textContent.trim()).toBe("↓");
+    fireEvent.click(installButton);
+    expect(await screen.findByRole("heading", { name: "Install CyberCase" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Got it" }));
   });
 
   it("lists all appointments on the Appointments page", async () => {

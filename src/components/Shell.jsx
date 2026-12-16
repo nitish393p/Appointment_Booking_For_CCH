@@ -97,7 +97,9 @@ export default function Shell() {
             <button className="btn small" onClick={reload}>Retry</button>
           </div>
         )}
-        <Page />
+        <div key={current.key} className="page-transition">
+          <Page />
+        </div>
       </main>
     </div>
   );

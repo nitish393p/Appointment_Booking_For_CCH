@@ -64,14 +64,14 @@ export default function InstallAppButton() {
   return (
     <>
       <button
-        className="btn install-app-button"
+        className="btn install-app-icon-button"
         type="button"
         onClick={install}
         disabled={installed}
         aria-label={installed ? "CyberCase is installed" : "Install CyberCase app"}
+        title={installed ? "CyberCase is installed" : "Install app"}
       >
         <span aria-hidden="true">↓</span>
-        {installed ? "App installed" : "Install app"}
       </button>
       {message && <span className="install-app-status" role="status">{message}</span>}
       {showInstructions && (
