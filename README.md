@@ -36,6 +36,8 @@ Directors and Assistant Directors can add company holidays from the dashboard ca
 
 Any active staff member can use **Register client** in the staff dashboard to record a client and schedule an appointment. Registrations by Forensics Experts are assigned to their own account and start as **Requested**; leaders can assign the client to a team member and set the initial status.
 
+Open an active appointment and choose **WhatsApp reminder** or **SMS reminder** to open a pre-filled message for the client's number. Review and send it from the messaging app; reminders are not sent automatically. The message includes the appointment date, time, and reference, but not the client's service details.
+
 ## Director-managed staff accounts
 
 Sign in as the active Director and open **Team**. Directors can create staff accounts using each member's email address and a unique password (at least 6 characters), choose Assistant Director or Forensics Expert access, change roles, and deactivate/reactivate accounts. Active Directors and Assistant Directors can set another staff member's password or permanently delete a non-Director account. Deleting a staff account removes its sign-in and profile; assigned appointments are left in the database but become unassigned. Forensics Experts can see assigned appointments only and cannot see finance.

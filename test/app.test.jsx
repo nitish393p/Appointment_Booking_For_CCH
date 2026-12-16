@@ -142,6 +142,17 @@ describe("staff app (director)", () => {
     expect(within(dialog).getByRole("heading", { level: 2 }).textContent.length).toBeGreaterThan(0);
     expect(within(dialog).getByText("Activity")).toBeTruthy();
     expect(within(dialog).queryByText("Mode", { exact: true })).toBeNull();
+    const whatsapp = within(dialog).getByRole("link", { name: "WhatsApp reminder" });
+    const whatsappUrl = new URL(whatsapp.href);
+    expect(whatsappUrl.origin).toBe("https://wa.me");
+    expect(whatsappUrl.pathname).toBe("/919810000001");
+    const message = whatsappUrl.searchParams.get("text");
+    expect(message).toContain("Hello Rahul Mehta");
+    expect(message).toContain("Reference: CCH-");
+    expect(message).not.toContain("Online financial fraud / UPI / banking");
+    expect(within(dialog).getByRole("link", { name: "SMS reminder" }).getAttribute("href"))
+      .toBe(`sms:+919810000001?body=${encodeURIComponent(message)}`);
+    expect(within(dialog).getByText(/pre-filled draft/i)).toBeTruthy();
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(document.documentElement.style.overflow).toBe(""));
   });

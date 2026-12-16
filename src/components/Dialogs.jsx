@@ -14,6 +14,16 @@ import {
 import { SERVICES, PAY_METHODS, ROLE_LABEL, STATUS_COLOR } from "../lib/constants.js";
 import Pill from "./Pill.jsx";
 
+function reminderPhone(phone) {
+  const value = String(phone || "").trim();
+  const digits = value.replace(/\D/g, "");
+  if (value.startsWith("+")) return digits;
+  if (value.startsWith("00")) return digits.slice(2);
+  if (digits.length === 10) return `91${digits}`;
+  if (digits.length === 11 && digits.startsWith("0")) return `91${digits.slice(1)}`;
+  return digits;
+}
+
 // Shows the right dialog for { type, id }. Dialogs reach each other through openDialog.
 export default function Dialogs({ dialog, onClose, openDialog }) {
   const props = { id: dialog.id, onClose, openDialog };
@@ -51,6 +61,8 @@ function DetailDialog({ id, onClose, openDialog }) {
   }
 
   const active = isActive(a);
+  const contactNumber = reminderPhone(a.phone);
+  const reminderMessage = `Hello ${a.client_name}, this is Cyber Crime Helpline LLP. This is a reminder for your appointment on ${fmtDayLong(a.start_at)} at ${fmtTime(a.start_at)} IST. Reference: ${a.ref}. Please contact us if you need to reschedule.`;
   const pays = payments.filter((p) => p.appointment_id === id)
     .sort((x, y) => (x.paid_on < y.paid_on ? 1 : -1));
   const logs = activity.filter((l) => l.appointment_id === id).slice(0, 12);
@@ -137,6 +149,25 @@ function DetailDialog({ id, onClose, openDialog }) {
         {isLeader && <button className="btn small primary" onClick={() => openDialog({ type: "pay", id })}>Record payment</button>}
         {isLeader && active && <button className="btn small danger" onClick={() => openDialog({ type: "cancel", id })}>Cancel</button>}
         {isDirector && <button className="btn small danger" disabled={busy} onClick={remove}>Delete</button>}
+        {active && contactNumber.length >= 8 && contactNumber.length <= 15 && (
+          <>
+            <p className="reminder-help">Opens a pre-filled draft. Review it and tap Send in WhatsApp or your SMS app.</p>
+            <a
+              className="btn small reminder-link"
+              href={`https://wa.me/${contactNumber}?text=${encodeURIComponent(reminderMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp reminder
+            </a>
+            <a
+              className="btn small reminder-link"
+              href={`sms:+${contactNumber}?body=${encodeURIComponent(reminderMessage)}`}
+            >
+              SMS reminder
+            </a>
+          </>
+        )}
       </div>
     </>
   );
