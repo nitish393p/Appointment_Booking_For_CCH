@@ -1,0 +1,40 @@
+{
+  "id": "/",
+  "name": "CyberCase Appointments",
+  "short_name": "CyberCase",
+  "description": "Cyber Crime Helpline LLP appointment management.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b1f3a",
+  "icons": [
+    {
+      "src": "/icons/cch-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cch-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book an appointment",
+      "short_name": "Book",
+      "url": "/book",
+      "icons": [
+        {
+          "src": "/icons/cch-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

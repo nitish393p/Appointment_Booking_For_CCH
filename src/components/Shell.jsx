@@ -7,6 +7,7 @@ import Appointments from "../pages/Appointments.jsx";
 import Payments from "../pages/Payments.jsx";
 import Team from "../pages/Team.jsx";
 import Activity from "../pages/Activity.jsx";
+import InstallAppButton from "./InstallAppButton.jsx";
 import { ROLE_LABEL, TZ } from "../lib/constants.js";
 import { demoMode } from "../lib/supabase.js";
 
@@ -80,9 +81,12 @@ export default function Shell() {
         )}
         <header className="topbar">
           <DateLine />
-          <button className="btn primary" onClick={() => openDialog({ type: "new" })}>
-            + Register client
-          </button>
+          <div className="topbar-actions">
+            <InstallAppButton />
+            <button className="btn primary" onClick={() => openDialog({ type: "new" })}>
+              + Register client
+            </button>
+          </div>
         </header>
         {loadError && (
           <div className="alert-banner alert-info" role="alert">
