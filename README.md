@@ -40,7 +40,7 @@ Open an active appointment and choose **WhatsApp reminder** or **SMS reminder** 
 
 ## Director-managed staff accounts
 
-Sign in as the active Director and open **Team**. Directors can create staff accounts using each member's email address and a unique password (at least 6 characters), choose Assistant Director or Forensics Expert access, change roles, and deactivate/reactivate accounts. Active Directors and Assistant Directors can set another staff member's password or permanently delete a non-Director account. Deleting a staff account removes its sign-in and profile; assigned appointments are left in the database but become unassigned. Forensics Experts can see assigned appointments only and cannot see finance.
+Sign in as the active Director and open **Team**. Directors can create staff accounts using each member's email address and a unique password (at least 6 characters), choose Assistant Director or Forensics Expert access, change roles, and deactivate/reactivate accounts. Active Directors and Assistant Directors can set another staff member's password or permanently delete a non-Director account. Deleting a staff account removes its sign-in and profile; assigned appointments are left in the database but become unassigned. All active staff, including Forensics Experts, can view every appointment. Forensics Experts can edit only appointments assigned to them, cannot delete appointments, and cannot see finance.
 
 The staff-account Edge Function uses Supabase's server-side secret key and checks the caller's active profile and role for every operation. Supabase supplies this key only to the function runtime; never put it in the browser app or web-hosting environment.
 

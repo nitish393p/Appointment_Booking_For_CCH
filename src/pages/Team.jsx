@@ -147,7 +147,7 @@ export default function Team() {
             <label>
               Access level
               <select className="input" value={newMember.role} onChange={setNewMemberField("role")}>
-                <option value="forensics_expert">Forensics Expert - assigned appointments only</option>
+                <option value="forensics_expert">Forensics Expert - all appointments (edit assigned only)</option>
                 <option value="assistant_director">Assistant Director - all appointments and finance</option>
               </select>
             </label>

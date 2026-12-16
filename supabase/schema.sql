@@ -204,11 +204,11 @@ create policy "profiles: director updates"
   using (public.is_director())
   with check (public.is_director());
 
--- Appointments: leaders see all; forensics experts see only appointments assigned to them.
+-- Appointments: every active team member can view all; edit/delete rules remain role-restricted.
 drop policy if exists "appointments: view" on public.appointments;
 create policy "appointments: view"
   on public.appointments for select to authenticated
-  using (public.my_role() is not null and (public.is_leader() or assigned_to = auth.uid()));
+  using ((select public.my_role()) is not null);
 
 drop policy if exists "appointments: leaders create" on public.appointments;
 drop policy if exists "appointments: active staff create" on public.appointments;
