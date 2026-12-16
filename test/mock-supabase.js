@@ -249,6 +249,8 @@
       getSession: async () => ({ data: { session } }),
       getUser: async () => ({ data: { user: session.user } }),
       signInWithPassword: async () => ({ data: {}, error: null }),
+      resetPasswordForEmail: async () => ({ data: {}, error: null }),
+      updateUser: async () => ({ data: { user: session.user }, error: null }),
       signOut: async () => ({ error: null }),
       // Like the real library: report the current session once, then return a subscription.
       onAuthStateChange: (callback) => {

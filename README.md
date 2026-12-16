@@ -54,6 +54,18 @@ The function must be deployed before **Create account** can work. Confirm it app
 
 In the Supabase Dashboard, keep email/password authentication enabled and disable public sign-ups unless you specifically need them. New staff can then sign in with the email and password created by the Director.
 
+### Staff password reset
+
+From the sign-in page, choose **Forgot or set a new password?** and enter the staff email. Supabase emails a one-time recovery link; after opening it, the staff member can choose a new password. The app does not change passwords based only on an email address.
+
+In Supabase **Authentication → URL Configuration**, set the Site URL to the deployed app origin and add this Redirect URL:
+
+```text
+https://cybercase-appointments-web.vercel.app/reset-password
+```
+
+For local development, also allow `http://localhost:5173/reset-password`. Password reset emails require working Supabase email delivery; configure custom SMTP for reliable production delivery and check spam folders when testing.
+
 ## Try the full UI without Supabase
 
 Run `npm run dev:demo` and open the local site. Demo mode uses sample data for the staff dashboard and booking flow, so you can test the pages without configuring the database. Changes are temporary and are never sent to Supabase. Demo mode only runs in the Vite development server; production builds always use the configured Supabase project.
