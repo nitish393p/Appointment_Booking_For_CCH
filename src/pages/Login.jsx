@@ -8,7 +8,7 @@ export function signInErrorMessage(error) {
     return "This email is not confirmed. Confirm it in Supabase Authentication, then try again.";
   }
   if (error?.code === "invalid_credentials" || /invalid login credentials/i.test(error?.message ?? "")) {
-    return "Email or password was not accepted. For an account created under Team, use the exact initial password set by the Director (it may differ from the Director's password). If it was forgotten, reset this user's password in Supabase Authentication → Users.";
+    return "Email or password was not accepted. For an account created under Team, use the password set for that staff account. If it was forgotten, use “Forgot or set a new password?” or ask a Director or Assistant Director to change it in Team.";
   }
   if (error?.status >= 500) return "The sign-in service is temporarily unavailable. Please try again later.";
   return "Could not reach the sign-in service. Check your connection and Supabase project configuration.";

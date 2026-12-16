@@ -29,7 +29,7 @@
 - [ ] `npm audit` has no unresolved high/critical advisories.
 - [ ] Test one public booking end to end against the production Supabase project.
 - [ ] Verify staff sign-in, role restrictions, appointment updates, and sign-out.
-- [ ] As Director, create one test Forensics Expert and Assistant Director account; verify their different data/finance access and deactivate the test accounts afterward.
+- [ ] As Director, create one test Forensics Expert and Assistant Director account; verify their different data/finance access, set the Forensics Expert's password as Assistant Director, and delete a disposable test account. Deactivate any remaining test accounts afterward.
 - [ ] Confirm the production site uses HTTPS and the `/book` route works on mobile and desktop.
 
 Do not treat deployment as complete until the production database and hosted environment variables have both been configured and the live booking flow has been verified.

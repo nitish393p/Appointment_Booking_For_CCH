@@ -68,8 +68,8 @@ export const addHoliday = async (day, reason) =>
 export const removeHoliday = async (day) =>
   unwrap(await supabase.from("blocked_dates").delete().eq("day", day));
 
-export async function createStaffAccount(account) {
-  const { data, error } = await supabase.functions.invoke("admin-create-user", { body: account });
+async function invokeStaffAccountFunction(body) {
+  const { data, error } = await supabase.functions.invoke("admin-create-user", { body });
   if (error) {
     let message = error.message;
     if (error.context instanceof Response) {
@@ -83,7 +83,33 @@ export async function createStaffAccount(account) {
     }
     throw new Error(message);
   }
+  if (!data || typeof data !== "object") {
+    throw new Error("The staff account service returned an invalid response.");
+  }
+  return data;
+}
+
+export async function createStaffAccount(account) {
+  const data = await invokeStaffAccountFunction({ ...account, action: "create" });
+  if (!data.user) throw new Error("The staff account service did not return the created user.");
   return data.user;
+}
+
+export async function setStaffPassword(userId, password) {
+  const data = await invokeStaffAccountFunction({
+    action: "set_password",
+    user_id: userId,
+    password,
+  });
+  if (data.success !== true) throw new Error("The staff account service did not confirm the password update.");
+}
+
+export async function deleteStaffAccount(userId) {
+  const data = await invokeStaffAccountFunction({
+    action: "delete_user",
+    user_id: userId,
+  });
+  if (data.success !== true) throw new Error("The staff account service did not confirm account deletion.");
 }
 
 export async function logEvent(appointmentId, event, actorId) {

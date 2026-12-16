@@ -31,7 +31,7 @@ Deno.serve(async (request) => {
   const authorization = request.headers.get("Authorization");
   const accessToken = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!accessToken) {
-    return jsonResponse(401, { error: "Sign in as the director to create staff accounts." });
+    return jsonResponse(401, { error: "Sign in before managing staff accounts." });
   }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
@@ -52,17 +52,17 @@ Deno.serve(async (request) => {
   const admin = createClient(supabaseUrl, secretKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
-  const { data: director, error: profileError } = await admin
+  const { data: manager, error: profileError } = await admin
     .from("profiles")
     .select("role, active")
     .eq("id", authData.user.id)
     .maybeSingle();
 
   if (profileError) {
-    return jsonResponse(500, { error: "Could not verify director access. Check the Supabase database setup." });
+    return jsonResponse(500, { error: "Could not verify account-management access. Check the Supabase database setup." });
   }
-  if (!director?.active || director.role !== "director") {
-    return jsonResponse(403, { error: "Only an active director can create staff accounts." });
+  if (!manager?.active) {
+    return jsonResponse(403, { error: "Only active staff can manage accounts." });
   }
 
   let input: unknown;
@@ -76,7 +76,66 @@ Deno.serve(async (request) => {
     return jsonResponse(400, { error: "Enter valid account details." });
   }
 
-  const { full_name, email, password, role } = input as Record<string, unknown>;
+  const accountInput = input as Record<string, unknown>;
+  const action = accountInput.action === undefined ? "create" : accountInput.action;
+  if (action !== "create" && action !== "set_password" && action !== "delete_user") {
+    return jsonResponse(400, { error: "Choose a valid staff-account action." });
+  }
+
+  const isLeader = manager.role === "director" || manager.role === "assistant_director";
+  if (action === "create" && manager.role !== "director") {
+    return jsonResponse(403, { error: "Only an active director can create staff accounts." });
+  }
+  if (action !== "create" && !isLeader) {
+    return jsonResponse(403, { error: "Only an active director or assistant director can manage staff accounts." });
+  }
+
+  if (action !== "create") {
+    const targetUserId = accountInput.user_id;
+    if (typeof targetUserId !== "string"
+      || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(targetUserId)) {
+      return jsonResponse(400, { error: "Choose a valid staff account." });
+    }
+    if (targetUserId === authData.user.id) {
+      return jsonResponse(403, { error: "You cannot manage your own account from the Team page." });
+    }
+
+    const { data: target, error: targetError } = await admin
+      .from("profiles")
+      .select("id, role")
+      .eq("id", targetUserId)
+      .maybeSingle();
+    if (targetError) {
+      return jsonResponse(500, { error: "Could not verify the selected staff account." });
+    }
+    if (!target || target.role === "director") {
+      return jsonResponse(404, { error: "That staff account was not found or cannot be managed here." });
+    }
+
+    if (action === "set_password") {
+      const { password } = accountInput;
+      if (typeof password !== "string" || password.length < 6 || password.length > 128) {
+        return jsonResponse(400, { error: "Use a password between 6 and 128 characters." });
+      }
+
+      const { data: updated, error: updateError } = await admin.auth.admin.updateUserById(
+        targetUserId,
+        { password },
+      );
+      if (updateError || !updated.user) {
+        return jsonResponse(400, { error: "The password could not be updated. Check the password policy and try again." });
+      }
+      return jsonResponse(200, { success: true });
+    }
+
+    const { error: deleteError } = await admin.auth.admin.deleteUser(targetUserId, false);
+    if (deleteError) {
+      return jsonResponse(500, { error: "The staff account could not be deleted. Check Supabase Auth and try again." });
+    }
+    return jsonResponse(200, { success: true });
+  }
+
+  const { full_name, email, password, role } = accountInput;
   if (typeof full_name !== "string" || full_name.trim().length < 2 || full_name.trim().length > 120) {
     return jsonResponse(400, { error: "Enter a name between 2 and 120 characters." });
   }

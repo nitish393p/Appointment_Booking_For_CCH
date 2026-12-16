@@ -38,9 +38,9 @@ Any active staff member can use **Register client** in the staff dashboard to re
 
 ## Director-managed staff accounts
 
-Sign in as the active Director and open **Team**. The Director can create staff accounts using each member's email address and a unique password (at least 6 characters), choose Assistant Director or Forensics Expert access, change roles, and deactivate/reactivate accounts. Assistant Directors can see all appointments and finance; Forensics Experts can see assigned appointments only and cannot see finance. Only Directors can create or manage accounts.
+Sign in as the active Director and open **Team**. Directors can create staff accounts using each member's email address and a unique password (at least 6 characters), choose Assistant Director or Forensics Expert access, change roles, and deactivate/reactivate accounts. Active Directors and Assistant Directors can set another staff member's password or permanently delete a non-Director account. Deleting a staff account removes its sign-in and profile; assigned appointments are left in the database but become unassigned. Forensics Experts can see assigned appointments only and cannot see finance.
 
-The account-creation Edge Function uses Supabase's server-side secret key and checks the caller's active Director profile. Supabase supplies this key only to the function runtime; never put it in the browser app or web-hosting environment.
+The staff-account Edge Function uses Supabase's server-side secret key and checks the caller's active profile and role for every operation. Supabase supplies this key only to the function runtime; never put it in the browser app or web-hosting environment.
 
 Deploy the function to the same Supabase project used by `VITE_SUPABASE_URL`:
 
@@ -50,9 +50,9 @@ npx supabase link --project-ref YOUR_PROJECT_REF
 npx supabase functions deploy admin-create-user --project-ref YOUR_PROJECT_REF
 ```
 
-The function must be deployed before **Create account** can work. Confirm it appears under **Edge Functions** in the Supabase Dashboard; deploy it to the same project as `VITE_SUPABASE_URL`.
+The function must be deployed before account creation, password changes, or deletion can work. Confirm it appears under **Edge Functions** in the Supabase Dashboard; deploy it to the same project as `VITE_SUPABASE_URL`.
 
-In the Supabase Dashboard, keep email/password authentication enabled and disable public sign-ups unless you specifically need them. New staff can then sign in with the email and password created by the Director.
+In the Supabase Dashboard, keep email/password authentication enabled and disable public sign-ups unless you specifically need them. New staff can sign in with the email and password created by the Director. After an administrator changes a staff password in **Team**, that password is immediately used by Supabase Auth for the staff member's next sign-in.
 
 ### Staff password reset
 

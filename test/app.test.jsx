@@ -3,10 +3,13 @@ import { render, screen, waitFor, fireEvent, within, cleanup } from "@testing-li
 import StaffApp from "../src/StaffApp.jsx";
 import Booking from "../src/pages/Booking.jsx";
 import { publicSlots } from "../src/lib/api.js";
+import { supabase } from "../src/lib/supabase.js";
+import { setMockProfileRole } from "./mock-supabase.js";
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  setMockProfileRole("u-dir", "director");
 });
 
 const nav = (container, label) =>
@@ -45,6 +48,20 @@ describe("staff app (director)", () => {
     expect(container.querySelectorAll(".member select").length).toBe(2);
   });
 
+  it("allows Assistant Directors to manage other staff passwords and accounts", async () => {
+    setMockProfileRole("u-dir", "assistant_director");
+    const { container } = render(<StaffApp />);
+    await waitFor(() => expect(container.querySelector(".page-title")).toBeTruthy(), { timeout: 8000 });
+    fireEvent.click(nav(container, "Team"));
+
+    expect(screen.queryByRole("heading", { name: "Create staff account" })).toBeNull();
+    const meera = [...container.querySelectorAll(".member")]
+      .find((member) => member.textContent.includes("Meera Joshi"));
+    expect(within(meera).getByRole("button", { name: "Change password for Meera Joshi" })).toBeTruthy();
+    expect(within(meera).getByRole("button", { name: "Delete Meera Joshi" })).toBeTruthy();
+    expect(meera.querySelector("select")).toBeNull();
+  });
+
   it("creates a staff account with the selected access role", async () => {
     const { container } = render(<StaffApp />);
     await waitFor(() => expect(container.querySelector(".page-title")).toBeTruthy(), { timeout: 8000 });
@@ -64,6 +81,40 @@ describe("staff app (director)", () => {
     await waitFor(() => expect(document.querySelector(".toast")?.textContent).toContain("created"));
     await waitFor(() => expect(container.querySelectorAll(".member").length).toBe(4));
     expect(container.textContent).toContain("New Staff Member");
+  });
+
+  it("lets a director set a staff member's password for future sign-ins", async () => {
+    const invoke = vi.spyOn(supabase.functions, "invoke")
+      .mockResolvedValue({ data: { success: true }, error: null });
+    const { container } = render(<StaffApp />);
+    await waitFor(() => expect(container.querySelector(".page-title")).toBeTruthy(), { timeout: 8000 });
+    fireEvent.click(nav(container, "Team"));
+
+    fireEvent.click(screen.getByRole("button", { name: "Change password for Meera Joshi" }));
+    fireEvent.change(screen.getByLabelText("New password"), { target: { value: "secure-password-123" } });
+    fireEvent.change(screen.getByLabelText("Confirm password"), { target: { value: "secure-password-123" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save password" }));
+
+    await waitFor(() => expect(document.querySelector(".toast")?.textContent).toContain("Password updated"));
+    expect(invoke).toHaveBeenCalledWith("admin-create-user", {
+      body: { action: "set_password", user_id: "u-ad", password: "secure-password-123" },
+    });
+  });
+
+  it("requires confirmation and sends staff account deletion to the admin function", async () => {
+    const invoke = vi.spyOn(supabase.functions, "invoke")
+      .mockResolvedValue({ data: { success: true }, error: null });
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    const { container } = render(<StaffApp />);
+    await waitFor(() => expect(container.querySelector(".page-title")).toBeTruthy(), { timeout: 8000 });
+    fireEvent.click(nav(container, "Team"));
+    fireEvent.click(screen.getByRole("button", { name: "Delete Meera Joshi" }));
+
+    await waitFor(() => expect(document.querySelector(".toast")?.textContent).toContain("permanently deleted"));
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining("This cannot be undone."));
+    expect(invoke).toHaveBeenCalledWith("admin-create-user", {
+      body: { action: "delete_user", user_id: "u-ad" },
+    });
   });
 
   it("explains how to fix an unreachable staff account function", async () => {
@@ -87,9 +138,12 @@ describe("staff app (director)", () => {
     await waitFor(() => expect(container.querySelector(".appt-card")).toBeTruthy(), { timeout: 8000 });
     fireEvent.click(container.querySelector(".appt-card"));
     const dialog = await screen.findByRole("dialog");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     expect(within(dialog).getByRole("heading", { level: 2 }).textContent.length).toBeGreaterThan(0);
     expect(within(dialog).getByText("Activity")).toBeTruthy();
     expect(within(dialog).queryByText("Mode", { exact: true })).toBeNull();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(document.documentElement.style.overflow).toBe(""));
   });
 
   it("shows appointments in the dashboard calendar and opens their details", async () => {

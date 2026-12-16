@@ -263,3 +263,7 @@
   // (exported below)
 
 export function createClient() { return client; }
+  export function setMockProfileRole(id, role) {
+    const profile = DB.profiles.find((item) => item.id === id);
+    if (profile) profile.role = role;
+  }

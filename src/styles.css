@@ -537,6 +537,9 @@ body {
 .member .you { font-size: 11px; color: var(--teal-dark); font-weight: 700; margin-left: 6px; }
 .member .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .member .actions select { font-size: 12px; padding: 6px 8px; }
+.member-password-form { display: grid; gap: 10px; margin-top: 14px; }
+.member-password-form label { display: grid; gap: 5px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.member-password-form .form-err { display: block; }
 
 /* ---------- modal */
 .modal {
@@ -819,18 +822,40 @@ body {
   body { font-size: 13px; -webkit-text-size-adjust: 100%; }
 
   .app { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; flex-direction: column; padding: 8px; align-items: flex-start; gap: 8px; }
-  .brand { padding: 6px 0; gap: 8px; flex-wrap: wrap; }
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand foot" "nav nav";
+    width: 100%;
+    height: auto;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 7px 8px 0;
+    gap: 4px;
+  }
+  .brand { grid-area: brand; min-width: 0; padding: 4px 0; gap: 8px; flex-wrap: nowrap; }
   .brand-logo { height: 40px; width: 40px; }
   .brand-name { font-size: 13px; }
   .brand-sub { display: none; }
-  .nav { flex-direction: column; width: 100%; flex-wrap: nowrap; gap: 2px; }
-  .nav-item { border-left: 0; border-bottom: 0; border-right: 3px solid transparent; padding: 8px 10px; font-size: 11px; }
-  .nav-item.active { border-right-color: var(--teal); background: rgba(20, 184, 166, 0.08); }
-  .sidebar-foot { border-top: 1px solid #17355f; padding: 8px 0 0; margin: 8px 0 0; width: 100%; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .nav {
+    grid-area: nav;
+    flex-direction: row;
+    width: auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-item { flex: 0 0 auto; border: 0; border-bottom: 3px solid transparent; padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+  .nav-item.active { border-bottom-color: var(--teal); background: rgba(20, 184, 166, 0.08); }
+  .sidebar-foot { grid-area: foot; border: 0; padding: 0; margin: 0; width: auto; display: flex; gap: 4px; align-items: center; flex-wrap: nowrap; }
   .user-name { font-size: 12px; display: none; }
   .user-role { display: none; }
-  .sidebar-foot .btn { padding: 6px 8px; font-size: 10px; flex: 1; min-width: 60px; }
+  .sidebar-foot .btn { padding: 6px 8px; font-size: 11px; flex: 0 0 auto; min-width: 0; }
 
   .main { padding: 0 8px 20px; }
   .topbar { padding: 10px 0 4px; gap: 6px; flex-direction: column; align-items: stretch; }
@@ -848,14 +873,14 @@ body {
   .alert-banner { margin: 0 8px 8px; padding: 9px 10px; gap: 8px; border-radius: 8px; }
   .alert-icon { font-size: 14px; margin-top: 1px; }
 
-  .stats-grid { margin: 0 8px 10px; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 8px; }
-  .stat-card { padding: 11px; border-radius: 12px; }
+  .stats-grid { margin: 0 8px 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .stat-card { padding: 12px; border-radius: 12px; }
   .stat-card::before { height: 2px; }
   .stat-header { gap: 6px; margin-bottom: 8px; }
   .stat-icon { font-size: 18px; line-height: 1; }
   .stat-bar-indicator { height: 18px; }
-  .stat-value { font-size: 16px; margin-bottom: 2px; }
-  .stat-label { font-size: 8px; letter-spacing: 0.2px; }
+  .stat-value { font-size: 18px; margin-bottom: 3px; }
+  .stat-label { font-size: 10px; line-height: 1.35; letter-spacing: 0.2px; }
 
   .dashboard-grid { grid-template-columns: 1fr; gap: 10px; margin: 0 8px 20px; }
 
@@ -881,13 +906,14 @@ body {
   .pill { font-size: 8px; padding: 1px 5px; }
 
   .team-grid { grid-template-columns: 1fr; gap: 8px; }
+  .team-create-grid { grid-template-columns: 1fr; }
   .member { padding: 10px; border-radius: 10px; }
-  .member .avatar { width: 32px; height: 32px; font-size: 12px; margin-bottom: 8px; }
-  .member .mname { font-size: 11px; }
-  .member .mrole { font-size: 9px; margin-top: 1px; }
-  .member .you { font-size: 9px; }
-  .member .actions { gap: 4px; }
-  .member .actions select { font-size: 10px; padding: 4px 6px; }
+  .member .avatar { width: 36px; height: 36px; font-size: 13px; margin-bottom: 8px; }
+  .member .mname { font-size: 13px; }
+  .member .mrole { font-size: 11px; margin-top: 2px; }
+  .member .you { font-size: 10px; }
+  .member .actions { gap: 6px; }
+  .member .actions select { font-size: 11px; padding: 6px 8px; }
 
   .form-grid { grid-template-columns: 1fr; gap: 8px; }
   .form-grid label { font-size: 8px; gap: 3px; }

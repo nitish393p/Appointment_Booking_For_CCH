@@ -2,15 +2,14 @@ import { describe, expect, it } from "vitest";
 import { signInErrorMessage } from "../src/pages/Login.jsx";
 
 describe("sign-in error messages", () => {
-  it("explains how to resolve unrecognized credentials without exposing server details", () => {
+  it("explains the staff password recovery options without exposing server details", () => {
     const message = signInErrorMessage({
       code: "invalid_credentials",
       message: "Invalid login credentials",
     });
 
-    expect(message).toContain("Authentication → Users");
-    expect(message).toContain("reset this user's password");
-    expect(message).toContain("exact initial password set by the Director");
+    expect(message).toContain("Forgot or set a new password?");
+    expect(message).toContain("Director or Assistant Director");
     expect(message).not.toContain("Invalid login credentials");
   });
 
