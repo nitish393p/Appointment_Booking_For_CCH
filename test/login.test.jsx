@@ -10,6 +10,7 @@ describe("sign-in error messages", () => {
 
     expect(message).toContain("Authentication → Users");
     expect(message).toContain("reset this user's password");
+    expect(message).toContain("exact initial password set by the Director");
     expect(message).not.toContain("Invalid login credentials");
   });
 

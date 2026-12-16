@@ -91,6 +91,7 @@ body {
 .login-sub { color: var(--muted); font-size: 12px; margin-top: -8px; margin-bottom: 4px; }
 .login-card label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .login-card input { border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px; font: inherit; color: var(--text); }
+.login-password-note { margin: -8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
 .login-note { font-size: 11px; color: var(--muted); margin: 6px 0 0; text-align: center; }
 .form-err { color: #b91c1c; background: #fef2f2; border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; }
 .form-err.show { display: block; }
